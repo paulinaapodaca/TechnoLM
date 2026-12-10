@@ -1,1 +1,65 @@
+  <h2>Registro de Usuarios</h2>
 
+        <!-- Bloque Jinja2 para la despliegue dinámico de notificaciones -->
+        {% if mensaje %}
+            <div class="alert {% if error %}alert-error{% else %}alert-success{% endif %}">
+                {{ mensaje }}
+            </div>
+        {% endif %}
+
+        <!-- Formulario con método POST hacia la ruta /guardar -->
+        <form action="/guardar" method="POST">
+            
+            <!-- Campo 1: nicknameuser (nombre de usuario) -->
+            <div class="form-group">
+                <label for="nicknameuser">nombre de usuario:</label>
+                <input type="text" id="nicknameuser" name="nombre_completo" required placeholder="Ej. pau9802">
+            </div>
+
+            <!-- Campo 2: realname_user (nombre real de usuario) -->
+            <div class="form-group">
+                <label for="realname_user">nombre real de usuario:</label>
+                <input type="text" id="realname_user" name="correo_electronico" required placeholder="ej. paulina apodaca">
+            </div>
+
+            <!-- Campo 3: lastname_user (apellido del usuario) -->
+            <div class="form-group">
+                <label for="lastname_user ">apellido del usuario:</label>
+                <input type="text" id="lastname_use" name="edad" min="10" max="99" required placeholder="Apodaca">
+            </div>
+
+            <!-- Campo 4: email_user (email de usuario) -->
+            <div class="form-group">
+                <label for="email_user">email de usuario:</label>
+                <select id="email_user" name="motivo_visita" required>
+                    <option value="" disabled selected>Seleccione una opción</option>
+                    <option value="Asesoría Académica">Asesoría Académica</option>
+                    <option value="Uso de Laboratorio">Uso de Laboratorio</option>
+                    <option value="Trámite Escolar">Trámite Escolar</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+
+            <!-- Campo 5: age_user (edad usuario) -->
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="acepta_reglamento" name="acepta_reglamento" value="si" required>
+                <label for="acepta_reglamento" style="font-weight: normal;">Acepto el reglamento interno del laboratorio</label>
+            </div>
+
+            <button type="submit">Registrar en Supabase</button>
+        </form>
+            <!-- Campo 6: password_user (contraseña del usuario) -->
+            <div class="form-group">
+                <label for="correo_electronico">Correo Electrónico:</label>
+                <input type="email" id="correo_electronico" name="correo_electronico" required placeholder="ejemplo@dominio.com">
+            </div>
+            <!-- Campo 7: birthday_user (cumpleaños del usuario) -->
+            <div class="form-group">
+                <label for="correo_electronico">Correo Electrónico:</label>
+                <input type="email" id="correo_electronico" name="correo_electronico" required placeholder="ejemplo@dominio.com">
+            </div>
+            <!-- Campo 8: cellphone_user (número telefonico del usuario) -->
+            <div class="form-group">
+                <label for="correo_electronico">Correo Electrónico:</label>
+                <input type="email" id="correo_electronico" name="correo_electronico" required placeholder="ejemplo@dominio.com">
+            </div>
