@@ -9,5 +9,71 @@
       body {
           font-family:  "Segoe UI", Tahoma, Genenva, Verdana, sans-serif;
           background-color: #f4f6f8;
-          margin: 0;
-        
+         margin: 0;
+            padding: 40px 20px;
+            color: #333;
+        }
+       
+ <h2>Registro de Clientes</h2>
+         <form action="/guardar" method="POST">
+            
+            <!-- Campo 1: nombreDeCliente (Texto) -->
+            <div class="form-group">
+                <label for="nombreDeCliente">Nombre de cliente:</label>
+                <input type="text" id="nombreDeCliente" name="nombre_completo" required placeholder="Ej. Alma9874">
+            </div>
+
+            <!-- Campo 2: contrasena (Texto) -->
+            <div class="form-group">
+                <label for="contrasena">Contraseña:</label>
+                <input type="text" id="contrasena" name="correo_electronico" required placeholder="Ej. 2536jpl">
+            </div>
+
+            <!-- Campo 3: apellidosDeCliente (Texto) -->
+            <div class="form-group">
+                <label for="apellidosDeCliente">Apellidos de cliente:</label>
+                <input type="text" id="edad" name="edad" min="10" max="99" required placeholder="Ej. Salas Aguirre">
+            </div>
+
+            <!-- Campo 4: correo (Texto) -->
+            <div class="form-group">
+                <label for="correo">Correo Electrónico:</label>
+                <select id="correo" name="motivo_visita" required>
+                    <option value="" disabled selected>Seleccione una opción</option>
+                    <option value="Asesoría Académica">Asesoría Académica</option>
+                    <option value="Uso de Laboratorio">Uso de Laboratorio</option>
+                    <option value="Trámite Escolar">Trámite Escolar</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+
+            <!-- Campo 5: edad (int8) -->
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="edad" name="acepta_reglamento" value="si" required>
+                <label for="edad" style="font-weight: normal;">Acepto el reglamento interno del laboratorio</label>
+            </div>
+       
+       <!-- Campo 6: fechaDeRegistro (timestamptz) -->
+            <div class="form-group">
+                <label for="fechaDeRegistro">Correo Electrónico:</label>
+                <input type="timestamptz" id="fechaDeRegistro" name="correo_electronico" required placeholder="Ej. 12/12/2005">
+            </div> 
+       
+       <!-- Campo 7: fechaDeCumpleanos (timestamptz) -->
+            <div class="form-group">
+                <label for="fechaDeCumpleanos">Correo Electrónico:</label>
+                <input type="timestamptz" id="fechaDeCumpleanos" name="correo_electronico" required placeholder="Ej. 13/06/2009">
+            </div> 
+       
+       <!-- Campo 8: numeroDeCelular (Texto) -->
+            <div class="form-group">
+                <label for="numeroDeCelular">Correo Electrónico:</label>
+                <input type="text" id="numeroDeCelular" name="correo_electronico" required placeholder="Ej. 6681640990">
+            </div>
+    <!-- Campo 9: nombreRealDeCliente (Texto) -->
+            <div class="form-group">
+                <label for="correo_electronico">Correo Electrónico:</label>
+                <input type="email" id="correo_electronico" name="correo_electronico" required placeholder="ejemplo@dominio.com">
+            </div>
+            <button type="submit">Registrar en Supabase</button>
+        </form>
